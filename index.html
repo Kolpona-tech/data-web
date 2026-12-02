@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Making Sense of Data</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<div class="glow" id="glow"></div>
+
+<header class="nav">
+  <a href="#top" class="logo">data<span>.sense</span></a>
+  <nav><a href="#process">Process</a><a href="#numbers">Numbers</a><a href="#charts">Charts</a><a href="#play">Playground</a></nav>
+</header>
+
+<section class="hero" id="top">
+  <canvas id="heroCanvas"></canvas>
+  <div class="hero-text">
+    <p class="kicker">An introduction to data analysis</p>
+    <h1 id="title" aria-label="Find the pattern hiding in the noise">Find the pattern hiding in the noise</h1>
+    <p class="lead">Raw numbers are just dots. Analysis is how we draw the line between them.</p>
+    <a class="btn" href="#process">Start exploring</a>
+  </div>
+  <div class="scroll-hint">scroll</div>
+</section>
+
+<section class="marquee" aria-hidden="true">
+  <div class="track">
+    <span>Python</span><span>R</span><span>SQL</span><span>Excel</span><span>Tableau</span><span>Pandas</span><span>NumPy</span><span>Jupyter</span>
+    <span>Python</span><span>R</span><span>SQL</span><span>Excel</span><span>Tableau</span><span>Pandas</span><span>NumPy</span><span>Jupyter</span>
+  </div>
+</section>
+
+<section class="block" id="process">
+  <h2 class="reveal">Five steps from mess to meaning</h2>
+  <div class="steps">
+    <div class="line"></div>
+    <article class="step reveal"><b>Collect</b><p>Gather data from surveys, sensors, databases or APIs.</p></article>
+    <article class="step reveal"><b>Clean</b><p>Fix duplicates, fill gaps and remove errors so results can be trusted.</p></article>
+    <article class="step reveal"><b>Explore</b><p>Summarise with averages and spreads, and look for outliers.</p></article>
+    <article class="step reveal"><b>Model</b><p>Test relationships with regression, clustering or classification.</p></article>
+    <article class="step reveal"><b>Share</b><p>Turn findings into charts and a story people can act on.</p></article>
+  </div>
+</section>
+
+<section class="block dark" id="numbers">
+  <h2 class="reveal">Why it matters</h2>
+  <div class="stats">
+    <div class="stat reveal"><strong data-count="2.5" data-dec="1">0</strong><em>quintillion bytes created every day</em></div>
+    <div class="stat reveal"><strong data-count="80" data-suffix="%">0</strong><em>of analyst time goes to cleaning data</em></div>
+    <div class="stat reveal"><strong data-count="95" data-suffix="%">0</strong><em>confidence level common in studies</em></div>
+    <div class="stat reveal"><strong data-count="1" data-suffix=" in 3">0</strong><em>jobs now use data skills</em></div>
+  </div>
+  <p class="note reveal">Illustrative figures for a class project.</p>
+</section>
+
+<section class="block" id="charts">
+  <h2 class="reveal">Charts that draw themselves</h2>
+  <div class="charts">
+    <figure class="card reveal">
+      <figcaption>Average study hours vs exam score</figcaption>
+      <div class="bars" id="bars">
+        <div class="bar" style="--h:28%"><i>35</i><span>0-2h</span></div>
+        <div class="bar" style="--h:46%"><i>52</i><span>2-4h</span></div>
+        <div class="bar" style="--h:68%"><i>68</i><span>4-6h</span></div>
+        <div class="bar" style="--h:84%"><i>81</i><span>6-8h</span></div>
+        <div class="bar" style="--h:92%"><i>88</i><span>8h+</span></div>
+      </div>
+    </figure>
+    <figure class="card reveal">
+      <figcaption>Monthly visitors trend</figcaption>
+      <svg viewBox="0 0 300 160" id="lineChart" role="img" aria-label="Rising line chart">
+        <path class="area" d="M10 140 L60 120 L110 125 L160 80 L210 60 L260 25 L260 150 L10 150Z"/>
+        <path class="ln" d="M10 140 L60 120 L110 125 L160 80 L210 60 L260 25"/>
+        <circle cx="10" cy="140" r="4"/><circle cx="60" cy="120" r="4"/><circle cx="110" cy="125" r="4"/>
+        <circle cx="160" cy="80" r="4"/><circle cx="210" cy="60" r="4"/><circle cx="260" cy="25" r="4"/>
+      </svg>
+    </figure>
+  </div>
+</section>
+
+<section class="block tint" id="play">
+  <h2 class="reveal">Try it: click to add data points</h2>
+  <p class="reveal sub">The line of best fit updates every time you add a point.</p>
+  <div class="play reveal">
+    <canvas id="playCanvas" width="800" height="420"></canvas>
+    <div class="panel">
+      <div class="readout"><span>Points</span><b id="nPts">0</b></div>
+      <div class="readout"><span>Slope</span><b id="slope">-</b></div>
+      <div class="readout"><span>Correlation r</span><b id="rval">-</b></div>
+      <p id="verdict">Add at least 3 points.</p>
+      <button id="rand">Random data</button>
+      <button id="clear" class="ghost">Clear</button>
+    </div>
+  </div>
+</section>
+
+<footer>Made for a data analysis homework project.</footer>
+<script src="script.js"></script>
+</body>
+</html>
